@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Relógio com diálogos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="font-family:sans-serif;margin:2rem">
+<h1>Relógio com diálogos</h1>
+<p>Batidas: <b id="n">0</b> · maior intervalo: <b id="max">0</b> ms · escondida: <b id="esc"></b></p>
+<p>Resposta do diálogo: <b id="resp">nenhuma</b> · teclas recebidas nesta página: <b id="teclas">0</b></p>
+<p><input id="campo" size="30" placeholder="campo"> <label><input type="checkbox" id="sair"> perguntar "Sair do site?" e sair em 10 s</label></p>
+<p>Diálogo em <select id="espera"><option value="10">10 s</option><option value="30">30 s</option></select>:
+<button data-d="alert">alert</button> <button data-d="confirm">confirm</button> <button data-d="prompt">prompt</button></p>
+<script>
+const e = (id) => document.getElementById(id);
+let n = 0, ultima = Date.now(), max = 0, teclas = 0;
+setInterval(() => {
+  const agora = Date.now();
+  max = Math.max(max, agora - ultima); ultima = agora; n++;
+  e("n").textContent = n; e("max").textContent = max; e("esc").textContent = document.hidden;
+}, 1000);
+addEventListener("keydown", () => { teclas++; e("teclas").textContent = teclas; });
+for (const b of document.querySelectorAll("[data-d]")) {
+  b.onclick = () => setTimeout(() => {
+    e("resp").textContent = b.dataset.d + ": " + String(window[b.dataset.d]("Diálogo de teste"));
+  }, e("espera").value * 1000);
+}
+e("sair").onchange = () => {
+  addEventListener("beforeunload", (ev) => { ev.preventDefault(); ev.returnValue = "x"; });
+  setTimeout(() => { location.href = "permitido.html"; }, 10000);
+};
+</script>
+<p><a href="./">Voltar para a página de teste</a></p>
+</body>
+</html>

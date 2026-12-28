@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Pedidos de permissão</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="font-family:sans-serif;margin:2rem">
+<h1>Pedidos de permissão</h1>
+<p><button id="camera">Câmera</button> <button id="microfone">Microfone</button> <button id="local">Localização</button>
+<button id="area">Ler a área de transferência</button></p>
+<ul id="resultado"></ul>
+<p><input size="30" placeholder="campo para Ctrl+C e Ctrl+V"></p>
+<script>
+const diz = (t) => { const l = document.createElement("li"); l.textContent = t; document.getElementById("resultado").append(l); };
+const pede = (id, f) => {
+  document.getElementById(id).onclick = () => f().then(() => diz(id + ": PERMITIDO"), (e) => diz(id + ": recusado (" + (e.name || "código " + e.code) + ")"));
+};
+pede("camera", () => navigator.mediaDevices.getUserMedia({ video: true }));
+pede("microfone", () => navigator.mediaDevices.getUserMedia({ audio: true }));
+pede("local", () => new Promise((ok, erro) => navigator.geolocation.getCurrentPosition(ok, erro)));
+pede("area", () => navigator.clipboard.readText());
+</script>
+<p><a href="./">Voltar para a página de teste</a></p>
+</body>
+</html>

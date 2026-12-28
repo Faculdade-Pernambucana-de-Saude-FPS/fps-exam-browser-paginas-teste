@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Pede janela sozinha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="font-family:sans-serif;margin:2rem">
+<h1>Pede janela sozinha</h1>
+<p>Pede uma janela nova ao carregar e outra 15 s depois, sem clique.</p>
+<p id="fim"></p>
+<script>
+window.open("https://httpbin.org/html");
+setTimeout(() => { window.open("https://httpbin.org/html"); document.getElementById("fim").textContent = "Segundo pedido feito."; }, 15000);
+</script>
+<p><a href="./">Voltar para a página de teste</a></p>
+</body>
+</html>
