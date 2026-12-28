@@ -21,6 +21,6 @@ function baixarBlob() {
 function aboutBlankComConteudo() {
   location.href = 'about:blank';
   setTimeout(function () {
-    document.write('<h1>conteúdo escrito em about:blank</h1>');
+    document.write('<h1>conteúdo escrito em about:blank</h1><p><a href="index.html">Voltar para a página de teste</a></p>');
   }, 300);
 }
