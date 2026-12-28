@@ -140,7 +140,7 @@
 </section>
 
 <h2>Spec 018 — abas e link barrado</h2>
-<p>Perfil: este host, httpbin.org, fpsteste.adapta.online e tutoriaonline.fps.edu.br.</p>
+<p>Perfil: este host, httpbin.org, github.com e fpsteste.adapta.online; o quinto site, tutoriaonline.fps.edu.br, só no teste do limite de abas.</p>
 
 <section id="b18">
   <h2>Bloco 18 — site permitido em aba: os três jeitos</h2>
@@ -160,9 +160,9 @@
 </section>
 
 <section id="b20">
-  <h2>Bloco 20 — link que o servidor redireciona de volta</h2>
-  <a href="https://httpbin.org/redirect-to?url=https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/permitido.html">httpbin.org redireciona para permitido.html</a>
-  <p class="esperado">Esperado: abre em aba de consulta e termina no permitido.html nessa aba (CA-026).</p>
+  <h2>Bloco 20 — link de outro site para o site da prova</h2>
+  <a href="https://github.com/Faculdade-Pernambucana-de-Saude-FPS/fps-exam-browser-paginas-teste#links-para-as-abas-de-consulta">README no github.com, link para permitido.html</a>
+  <p class="esperado">Esperado: o README abre em aba de consulta; o link dele para permitido.html abre noutra consulta, nunca na aba da prova (RF-050).</p>
 </section>
 
 <section id="b21">
@@ -176,9 +176,9 @@
 <section id="b22">
   <h2>Bloco 22 — título que muda e página que se fecha</h2>
   <a href="titulo.html">Título que muda (nesta aba)</a> ·
-  <a href="https://httpbin.org/redirect-to?url=https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/titulo.html">Título que muda (em aba de consulta, pelo httpbin)</a> ·
+  <a href="https://github.com/Faculdade-Pernambucana-de-Saude-FPS/fps-exam-browser-paginas-teste#links-para-as-abas-de-consulta">Título que muda (em aba de consulta, pelo README no github.com)</a> ·
   <a href="fecha.html">Página que se fecha (nesta aba)</a> ·
-  <a href="https://httpbin.org/redirect-to?url=https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/fecha.html">Página que se fecha (em aba de consulta, pelo httpbin)</a>
+  <a href="https://github.com/Faculdade-Pernambucana-de-Saude-FPS/fps-exam-browser-paginas-teste#links-para-as-abas-de-consulta">Página que se fecha (em aba de consulta, pelo README no github.com)</a>
   <p class="esperado">Esperado: o nome da aba acompanha o título; a de consulta sem histórico fecha, a da prova fica (CA-012, CA-015).</p>
 </section>
 
@@ -195,21 +195,21 @@
 <section id="b24">
   <h2>Bloco 24 — página que pede janela sozinha</h2>
   <a href="pede-janela.html">Pede ao carregar e 15 s depois (nesta aba)</a> ·
-  <a href="https://httpbin.org/redirect-to?url=https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/pede-janela.html">Pede ao carregar e 15 s depois (em aba de consulta, pelo httpbin)</a>
+  <a href="https://github.com/Faculdade-Pernambucana-de-Saude-FPS/fps-exam-browser-paginas-teste#links-para-as-abas-de-consulta">Pede ao carregar e 15 s depois (em aba de consulta, pelo README no github.com)</a>
   <p class="esperado">Esperado: nenhuma aba abre e nada aparece (CA-028).</p>
 </section>
 
 <section id="b25">
   <h2>Bloco 25 — relógio e diálogos da página</h2>
   <a href="relogio.html">Relógio com diálogos (nesta aba)</a> ·
-  <a href="https://httpbin.org/redirect-to?url=https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/relogio.html">Relógio com diálogos (em aba de consulta, pelo httpbin)</a>
+  <a href="https://github.com/Faculdade-Pernambucana-de-Saude-FPS/fps-exam-browser-paginas-teste#links-para-as-abas-de-consulta">Relógio com diálogos (em aba de consulta, pelo README no github.com)</a>
   <p class="esperado">Esperado: com o aluno em outra aba, o diálogo traz a aba da prova; o de uma consulta não (CA-031; R11).</p>
 </section>
 
 <section id="b26">
   <h2>Bloco 26 — câmera, microfone, localização e área de transferência</h2>
   <a href="permissoes.html">Pedidos de permissão (nesta aba)</a> ·
-  <a href="https://httpbin.org/redirect-to?url=https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/permissoes.html">Pedidos de permissão (em aba de consulta, pelo httpbin)</a>
+  <a href="https://github.com/Faculdade-Pernambucana-de-Saude-FPS/fps-exam-browser-paginas-teste#links-para-as-abas-de-consulta">Pedidos de permissão (em aba de consulta, pelo README no github.com)</a>
   <p class="esperado">Esperado: nenhuma pergunta na tela; a página recebe a recusa (CA-030; R17).</p>
 </section>
 

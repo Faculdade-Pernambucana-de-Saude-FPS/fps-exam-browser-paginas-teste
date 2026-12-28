@@ -19,3 +19,14 @@ nenhum segredo, nenhum código do navegador.
 | `pagina.js` | script da própria página: mostra "script carregou" e aciona os botões |
 | `imagem.svg` | imagem do mesmo domínio |
 | `.nojekyll` | publica os arquivos como estão, sem o processamento do Jekyll |
+
+## Links para as abas de consulta
+
+Cada link abre a página de teste a partir de outro site (este, no `github.com`).
+
+- [Página permitida](https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/permitido.html)
+- [Título que muda](https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/titulo.html)
+- [Página que se fecha](https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/fecha.html)
+- [Pede janela ao carregar e 15 s depois](https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/pede-janela.html)
+- [Relógio com diálogos](https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/relogio.html)
+- [Pedidos de permissão](https://faculdade-pernambucana-de-saude-fps.github.io/fps-exam-browser-paginas-teste/permissoes.html)
