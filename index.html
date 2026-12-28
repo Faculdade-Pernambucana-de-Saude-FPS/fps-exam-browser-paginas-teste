@@ -215,8 +215,8 @@
 
 <section id="b27">
   <h2>Bloco 27 — quadro de outro site que abre diálogo</h2>
-  <button onclick="document.getElementById('q27').src='https://httpbin.org/base64/'+btoa('<title>q</title>quadro<script>setTimeout(()=>alert(1),8000)<\/script>')">Carregar o quadro (abre o diálogo em 8 s)</button>
-  <iframe id="q27" title="quadro do httpbin"></iframe>
+  <button onclick="document.getElementById('q27').srcdoc='quadro<script>setTimeout(()=>alert(1),8000)<\/script>'">Carregar o quadro (abre o diálogo em 8 s)</button>
+  <iframe id="q27" sandbox="allow-scripts allow-modals" title="quadro isolado, tratado como de outro site"></iframe>
   <p class="esperado">Esperado: anotar se o diálogo aparece e se a aba da prova volta à tela (R15).</p>
 </section>
 
