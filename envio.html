@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Relógio, quadro e envio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="font-family:sans-serif;margin:2rem">
+<h1>Relógio, quadro de outro site e envio automático</h1>
+<p>Batidas: <b id="n">0</b> · maior intervalo: <b id="max">0</b> ms · escondida: <b id="esc"></b></p>
+<p><a href="https://httpbin.org/html">Site de consulta (httpbin.org)</a></p>
+<p><button id="quadro">Carregar o quadro (abre o diálogo em 15 s)</button>
+<iframe id="q" sandbox="allow-scripts allow-modals" title="quadro isolado, tratado como de outro site"></iframe></p>
+<form id="f" method="post" action="https://httpbin.org/post"><textarea name="texto" id="texto" rows="3" cols="40"></textarea></form>
+<p><button id="envio">Enviar sozinho em 25 s, como o fim do tempo do quiz</button></p>
+<script>
+const e = (id) => document.getElementById(id);
+let n = 0, ultima = Date.now(), max = 0, mudou = false;
+setInterval(() => {
+  const agora = Date.now();
+  max = Math.max(max, agora - ultima); ultima = agora; n++;
+  e("n").textContent = n; e("max").textContent = max; e("esc").textContent = document.hidden;
+}, 1000);
+// Com texto não salvo, a página pergunta "Sair do site?", menos no envio pelo tempo.
+e("texto").oninput = () => { mudou = true; };
+addEventListener("beforeunload", (ev) => { if (mudou) { ev.preventDefault(); ev.returnValue = "x"; } });
+e("quadro").onclick = () => { e("q").srcdoc = "quadro<script>setTimeout(() => alert(1), 15000)<\/script>"; };
+e("envio").onclick = () => setTimeout(() => { mudou = false; e("f").submit(); }, 25000);
+</script>
+<p><a href="./">Voltar para a página de teste</a></p>
+</body>
+</html>
